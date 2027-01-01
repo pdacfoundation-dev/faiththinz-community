@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faiththinz Community | Members' Dashboard</title>
+<meta name="description" content="Free members' dashboard for the Faiththinz Community: Morning Prayer, Morning School, the 101 series book of the month, Bible in One Year and the 24-hour Prayer Chain.">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14213d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Faiththinz Community">
+<meta property="og:title" content="Faiththinz Community: join free">
+<meta property="og:description" content="Morning Prayer and Morning School, 7-Day Creation Prayer, the monthly devotional, Bible in One Year and the 24-hour Prayer Chain. Join free for an empowering and impactful year.">
+<meta property="og:url" content="https://faiththinz-community.netlify.app/">
+<meta property="og:image" content="https://faiththinz-community.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faiththinz Community: your faith home for 2027. Join free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faiththinz-community.netlify.app/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213d;--navy2:#1d2f57;--blue:#1f78c8;--sky:#e8f2fb;--gold:#f0b429;--gold2:#c98f0a;--cream:#fbf8f1;--ink:#1d2433;--muted:#5b6475;--line:#e3e7ee;--ok:#1a7f4b;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;color:var(--navy);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+button,.btn{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:0;text-decoration:none;font-weight:600;font-size:15px;transition:transform .08s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--gold);color:#1a1300}.btn-gold:hover{background:#ffc53d}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:#1868b0}
+.btn-red{background:#cc1f1f;color:#fff}.btn-red:hover{background:#b31919}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}.btn-ghost:hover{border-color:var(--blue)}
+.btn-sm{min-height:38px;padding:6px 12px;font-size:14px;border-radius:10px}
+svg.i{width:20px;height:20px;flex:none}
+/* ---- sign up ---- */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:radial-gradient(ellipse at 50% 0%,#24396a 0%,var(--navy) 60%,#0c1529 100%)}
+.gate-card{width:100%;max-width:460px;background:#fff;border-radius:22px;padding:28px 26px 24px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.gate-card .logo{display:block;width:190px;margin:0 auto 10px}
+.gate-card h1{font-size:30px;text-align:center;line-height:1.15}
+.gate-card .lead{text-align:center;color:var(--muted);margin:8px 0 18px;font-size:15px}
+.perks{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;font-size:14px}
+.perks li{display:flex;gap:8px;align-items:flex-start}
+.perks li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:7px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px;color:var(--navy)}
+input[type=text],input[type=email],input[type=tel],select{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid rgba(31,120,200,.25);border-color:var(--blue)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.gate-card .btn{width:100%;margin-top:18px}
+.switch{text-align:center;margin-top:14px;font-size:14px}
+.switch button{background:none;border:0;color:var(--blue);font-weight:600;text-decoration:underline;padding:6px}
+.err{color:#b42318;font-size:14px;margin-top:10px;min-height:1em}
+.hidden{display:none!important}
+/* ---- dashboard ---- */
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+header.top img{height:64px;display:block}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.hero{background:radial-gradient(ellipse at 20% 0%,#27407a 0%,var(--navy) 55%,#0c1529 100%);color:#f3ead3;padding:34px 0 30px}
+.hero .kick{letter-spacing:.28em;font-size:12px;font-weight:700;color:var(--gold)}
+.hero h1{color:#fff;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:6px 0 6px}
+.hero p{margin:0;color:#d9dfeb;max-width:640px}
+.status{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.pill.live{background:#cc1f1f;border-color:#cc1f1f}
+.dot{width:9px;height:9px;border-radius:50%;background:#fff}
+.pill.live .dot{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){.pill.live .dot{animation:none}}
+main{padding:26px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;grid-column:span 12}
+@media(min-width:860px){.s6{grid-column:span 6}.s4{grid-column:span 4}.s8{grid-column:span 8}}
+.card h2{font-size:24px;line-height:1.2;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold2);text-transform:uppercase;margin-bottom:6px}
+.sched{display:grid;gap:10px;margin:0 0 16px}
+.slot{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--sky)}
+.slot b{color:var(--navy)}
+.slot span{font-size:14px;color:var(--muted)}
+.slot.on{background:#fde8e8;outline:2px solid #cc1f1f}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+.book{display:flex;gap:16px;align-items:center}
+.book .cover{flex:none;width:86px;height:118px;border-radius:8px;background:linear-gradient(160deg,var(--navy2),var(--navy));color:var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;font-family:Gloock,serif;font-size:13px;padding:8px;line-height:1.15;box-shadow:0 8px 18px rgba(20,33,61,.25)}
+.book h3{font-size:21px;line-height:1.2}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.m{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:#fff}
+.m b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.m.cur{border-color:var(--gold);background:#fff8e6;outline:2px solid var(--gold)}
+.m.lock{color:#8a93a3;background:#f6f7f9}
+.m.lock b{color:#8a93a3}
+a.m:hover{border-color:var(--blue)}
+.reading{background:var(--sky);border-radius:12px;padding:14px 16px;margin:6px 0 10px}
+.reading .lbl{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+.reading .txt{font-family:Lora,Georgia,serif;font-size:19px;color:var(--navy);margin-top:2px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:6px}
+.seg button{border:0;background:#fff;padding:8px 12px;font-size:14px;font-weight:600;color:var(--muted);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.devo{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.devo .t{font-family:Gloock,serif;font-size:21px;color:var(--navy)}
+.devo blockquote{margin:8px 0 0;font-family:Lora,serif;font-style:italic;color:#333;border-left:3px solid var(--gold);padding-left:12px}
+.devo cite{display:block;font-style:normal;font-size:13px;color:var(--gold2);font-weight:600;margin-top:4px}
+.code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff8e6;border:1.5px dashed var(--gold);border-radius:12px;padding:12px 14px;margin:4px 0 14px}
+.code strong{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:.08em;color:var(--navy)}
+.focus{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 14px}
+.focus li{display:flex;gap:10px;padding:7px 8px;border-radius:8px;font-size:14.5px}
+.focus li b{width:82px;flex:none;color:var(--navy)}
+.focus li.cur{background:#fff8e6;outline:1.5px solid var(--gold)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lnk{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:#fff;min-height:44px}
+.lnk:hover{border-color:var(--blue);box-shadow:0 6px 16px rgba(20,33,61,.08)}
+.lnk b{color:var(--navy);font-size:16px}
+.lnk span{font-size:13.5px;color:var(--muted)}
+.give{background:linear-gradient(180deg,#fff,#fffaf0)}
+.acct{display:grid;gap:10px;margin:8px 0 14px}
+.acc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.acc .nm{font-size:13.5px;color:var(--muted)}
+.acc .no{font-family:ui-monospace,Menlo,monospace;font-size:19px;color:var(--navy);font-weight:600;letter-spacing:.04em}
+.acc .bk{font-size:13px;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:14px}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--navy);min-height:44px}
+.decrees{padding:0 18px 16px}
+.decrees ol{padding-left:20px;margin:0}
+.decrees li{margin-bottom:12px}
+.decrees li>b{color:var(--navy)}
+.decrees q{display:block;font-family:Lora,serif;font-style:italic;color:#333;margin-top:4px;quotes:none}
+.decrees small{display:block;color:var(--gold2);font-weight:600;margin-top:2px}
+footer{background:var(--navy);color:#c9d1e1;font-size:13.5px;padding:22px 0;text-align:center}
+footer a{color:var(--gold)}
+.gift{background:#fff8e6;border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;margin-top:14px}
+.gift p{margin:0 0 10px;font-size:14.5px}
+.days7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:4px 0 14px}
+.days7 div{text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 2px;font-size:12px;color:var(--muted);background:#fff}
+.days7 div b{display:block;font-size:17px;color:var(--navy)}
+.days7 div.today{background:var(--navy);color:#fff;border-color:var(--navy)}
+.days7 div.today b{color:var(--gold)}
+.days7 div.done{background:var(--sky)}
+.pack{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:6px}
+.pack li{display:flex;gap:10px;align-items:center;font-size:15px}
+.pack svg{color:var(--blue)}
+.price{font-family:Gloock,serif;font-size:34px;color:var(--navy);line-height:1}
+.dl{display:grid;gap:8px;margin-top:10px}
+.dlr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.dlr b{color:var(--navy)}
+.dlr span{font-size:13px;color:var(--muted)}
+.dlr.lock{background:#f6f7f9;color:#8a93a3}
+.btn-wa{background:#1f8f4e;color:#fff}.btn-wa:hover{background:#18783f}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- Static copy of the sign-up form so Netlify Forms can detect it at deploy time -->
+<form name="member-signup" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="full-name"><input name="email"><input name="whatsapp"><input name="location"><input name="heard-from"><input name="bot-field">
+</form>
+
+<!-- ============ SIGN UP / SIGN IN ============ -->
+<section id="gate" class="hidden" aria-label="Join the Faiththinz Community">
+  <div class="gate-card">
+    <img class="logo" src="logo.png" alt="Faiththinz Resources: Educate, Empower">
+    <h1>Faiththinz Community</h1>
+    <p class="lead">Join free and get everything in one place for an empowering and impactful year.</p>
+    <ul class="perks">
+      <li>Morning Prayer and Morning School, live on Mixlr and YouTube</li>
+      <li>This month's 101 series book, unlocked for you</li>
+      <li>Read the Bible in one year, one day at a time</li>
+      <li>Join the Faiththinz 24-hour Prayer Chain</li>
+      <li>7-Day Creation Prayer every 1st to 7th of the month</li>
+      <li>Free monthly devotional download with the Bible reading plans</li>
+      <li>Join the Faiththinz Community on WhatsApp</li>
+    </ul>
+
+    <form id="signupForm" name="member-signup" method="POST" novalidate>
+      <input type="hidden" name="form-name" value="member-signup">
+      <p class="hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label for="fn">Full name</label>
+      <input id="fn" name="full-name" type="text" autocomplete="name" required>
+      <label for="em">Email</label>
+      <input id="em" name="email" type="email" autocomplete="email" required>
+      <label for="wa">WhatsApp number</label>
+      <input id="wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+234 ..." required>
+      <label for="loc">City and country</label>
+      <input id="loc" name="location" type="text" autocomplete="address-level2" placeholder="e.g. Lagos, Nigeria">
+      <label for="hf">How did you hear about us? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <select id="hf" name="heard-from">
+        <option value="">Choose one</option>
+        <option>WhatsApp group</option><option>A friend or family member</option><option>YouTube</option><option>Facebook or Instagram</option><option>Church</option><option>Other</option>
+      </select>
+      <div class="err" id="signupErr" role="alert"></div>
+      <button class="btn btn-gold" type="submit" id="signupBtn">Join free and enter</button>
+    </form>
+
+    <form id="signinForm" class="hidden" novalidate>
+      <label for="em2">Email you signed up with</label>
+      <input id="em2" type="email" autocomplete="email" required>
+      <label for="fn2">Your first name</label>
+      <input id="fn2" type="text" autocomplete="given-name" required>
+      <div class="err" id="signinErr" role="alert"></div>
+      <button class="btn btn-gold" type="submit">Sign in</button>
+    </form>
+
+    <div class="switch" id="switchTo">Already a member? <button type="button" id="showSignin">Sign in</button></div>
+    <div class="switch hidden" id="switchBack">New here? <button type="button" id="showSignup">Join free</button></div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="wrap">
+      <img src="logo.png" alt="Faiththinz Resources">
+      <div class="who"><span id="hello"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">Sign out</button></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="kick">FAITHTHINZ COMMUNITY</div>
+      <h1 id="heroTitle">Welcome</h1>
+      <p id="heroSub"></p>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="row" style="margin-top:14px">
+        <a class="btn btn-gold btn-sm" id="heroDl" href="#" download>Download this month's devotional (free)</a>
+        <a class="btn btn-wa btn-sm" href="https://chat.whatsapp.com/EjfLJvmZ7WCGpPGe8MxmY4" target="_blank" rel="noopener">Join our WhatsApp community</a>
+        <a class="btn btn-ghost btn-sm" href="#h-share">Share with family &amp; friends</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap grid">
+
+      <!-- Live -->
+      <section class="card s6" aria-labelledby="h-live">
+        <div class="tag">Every workday, Monday to Friday</div>
+        <h2 id="h-live">Morning Prayer &amp; Morning School</h2>
+        <p class="sub">Join live on the Faiththinz Intercessory Group on Mixlr. Nigeria time (WAT).</p>
+        <div class="sched">
+          <div class="slot" id="slotPrayer"><div><b>Morning Prayer</b><br><span>4:00 am to 5:00 am</span></div><span id="slotPrayerState"></span></div>
+          <div class="slot" id="slotSchool"><div><b>Morning School</b><br><span>5:00 am to 6:00 am</span></div><span id="slotSchoolState"></span></div>
+        </div>
+        <div class="row">
+          <a class="btn btn-blue" href="https://mixlr.com/faiththinz-intercessory-group" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>
+            Join on Mixlr</a>
+          <a class="btn btn-red" href="https://youtube.com/@ogoogbuelitv" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+            Morning School on YouTube</a>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <a class="btn btn-ghost" href="https://mixlr.com/faiththinz-intercessory-group/showreel" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+            Replays: Prayer &amp; Morning School</a>
+        </div>
+        <p class="note">Missed it? Listen to all past Morning Prayer and Morning School sessions on the Mixlr showreel, or watch Morning School on YouTube.</p>
+      </section>
+
+      <!-- Book of the month -->
+      <section class="card s6" aria-labelledby="h-book">
+        <div class="tag" id="bookTag">Book of the month</div>
+        <h2 id="h-book">This Month's Study</h2>
+        <p class="sub">Each month a new book from the 101 series unlocks for Morning School.</p>
+        <div class="book">
+          <div class="cover" id="bookCover" aria-hidden="true"></div>
+          <div>
+            <h3 id="bookTitle"></h3>
+            <p class="sub" style="margin:4px 0 10px" id="bookTheme"></p>
+            <a class="btn btn-gold btn-sm hidden" id="bookLink" href="#" target="_blank" rel="noopener">Open this month's book</a>
+            <span class="tag hidden" id="bookUnlocked" style="display:block;margin-top:8px;color:var(--ok)">Unlocked for you. Thank you for giving!</span>
+          </div>
+        </div>
+        <div class="gift" id="giftBox">
+          <p><b>Give a gift of any amount to unlock this month's manual.</b> You choose what to give. Your gift supports the <b>PDAC Foundation</b>, the <b>Transformation Centre</b>, and our staff and volunteers.</p>
+          <div class="row">
+            <a class="btn btn-gold btn-sm" href="https://flutterwave.com/donate/attxtu67hhkh" target="_blank" rel="noopener">Give online</a>
+            <a class="btn btn-blue btn-sm" href="https://paypal.me/faiththinzdonations?country.x=GB&amp;locale.x=en_GB" target="_blank" rel="noopener">PayPal</a>
+            <a class="btn btn-ghost btn-sm" href="#h-give">Bank transfer details</a>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="gaveBtn" style="margin-top:10px">I have given. Unlock my manual</button>
+        </div>
+        <div class="months" id="months" aria-label="The 101 series through the year"></div>
+      </section>
+
+      <!-- Bible in one year -->
+      <section class="card s6" aria-labelledby="h-bible">
+        <div class="tag" id="bibleDate"></div>
+        <h2 id="h-bible">Read the Bible in One Year</h2>
+        <p class="sub">Pick your plan and read today's portion.</p>
+        <div class="seg" role="group" aria-label="Choose a Bible plan">
+          <button type="button" id="plan1" aria-pressed="true">One-year plan</button>
+          <button type="button" id="plan6" aria-pressed="false">Six-month plan</button>
+        </div>
+        <div class="reading"><div class="lbl">Today's reading</div><div class="txt" id="readingTxt"></div></div>
+        <div class="devo" id="devo">
+          <div class="tag">Faith Things: today's devotional</div>
+          <div class="t" id="devoTitle"></div>
+          <blockquote id="devoScripture"></blockquote>
+          <p class="note">Read today's full devotional in the <a href="https://chat.whatsapp.com/EjfLJvmZ7WCGpPGe8MxmY4" target="_blank" rel="noopener">Faiththinz Community WhatsApp group</a>, or in this month's free download, then type <b>Amen</b>.</p>
+          <a class="btn btn-gold btn-sm" id="bibleDl" href="#" download>Download the devotional free (PDF)</a>
+        </div>
+      </section>
+
+      <!-- Prayer chain -->
+      <section class="card s6" aria-labelledby="h-chain">
+        <div class="tag">Pray around the clock</div>
+        <h2 id="h-chain">Faiththinz 24-Hour Prayer Chain</h2>
+        <p class="sub">Take a prayer slot and stand in the gap with the family. Use this code to sign in to the Prayer Chain platform:</p>
+        <div class="code"><span style="font-size:13.5px;color:var(--muted)">Sign-in code</span><strong id="chainCode">FAITH2020</strong><button type="button" class="btn btn-ghost btn-sm" data-copy="FAITH2020">Copy code</button></div>
+        <a class="btn btn-blue" href="https://faiththinz-prayer-chain.netlify.app" target="_blank" rel="noopener">Join the Prayer Chain</a>
+
+        <h3 style="font-size:19px;margin-top:22px">Our Monthly Focus</h3>
+        <ul class="focus" id="focus" style="margin-top:8px"></ul>
+      </section>
+
+      <!-- 7-day creation prayer -->
+      <section class="card s6" aria-labelledby="h-cp">
+        <div class="tag">Every 1st to 7th of the month</div>
+        <h2 id="h-cp">7-Day Creation Prayer</h2>
+        <p class="sub" id="cpSub">We open every month together with seven days of Creation Prayer. Day 7 is Communion Day, so have your bread and drink ready.</p>
+        <div class="days7" id="days7" aria-label="This month's Creation Prayer days"></div>
+
+        <h3 style="font-size:19px">Get the 7 Days Creation Prayer manual</h3>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span class="price">₦15,000</span><span style="color:var(--muted);font-size:14px">for the full pack</span></div>
+        <ul class="pack">
+          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>2 hardcopy books</li>
+          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>1 read-only online copy</li>
+          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>FREE delivery to your state</li>
+        </ul>
+        <div class="row">
+          <a class="btn btn-gold" href="https://faiththinzresources.com/order" target="_blank" rel="noopener">Order here</a>
+          <a class="btn btn-wa" href="https://wa.me/2348154789397" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>
+            Ask Abby on WhatsApp</a>
+        </div>
+        <p class="note">Questions about the 7 Days Creation books? Chat with Abby on WhatsApp: +234 815 478 9397.</p>
+      </section>
+
+      <!-- Free downloads -->
+      <section class="card s6" aria-labelledby="h-dl">
+        <div class="tag">Free for members</div>
+        <h2 id="h-dl">Free Downloads</h2>
+        <p class="sub">Download this month's <i>Faith Things</i> devotional, with the Bible reading for both plans on every page.</p>
+        <div class="dl" id="dlList"></div>
+        <div class="dlr" style="margin-top:8px;border-color:var(--blue)"><div><b>Bible Reading Plans</b><br><span>The whole year: one-year plan and six-month plan</span></div><a class="btn btn-blue btn-sm" href="downloads/Bible-Reading-Plans-1-Year-and-6-Months.pdf" download>Download PDF</a></div>
+        <p class="note">New devotional every month. Earlier months stay here for you.</p>
+      </section>
+
+      <!-- Share -->
+      <section class="card" aria-labelledby="h-share" style="background:linear-gradient(135deg,#14213d,#1d2f57);color:#f3ead3;border:0">
+        <div class="tag" style="color:var(--gold)">Spread the word</div>
+        <h2 id="h-share" style="color:#fff">Share This Platform With Family &amp; Friends</h2>
+        <p style="margin:6px 0 4px;max-width:760px;color:#dfe5f0">Invite the people you love to join free for an empowering and impactful year.</p>
+        <p style="margin:0 0 16px;max-width:760px;color:#f3ead3;font-family:Lora,serif;font-style:italic;font-size:17px">Our goal is Spiritual Development and Personal Productivity to transform our world. Thy Kingdom come, Lord!</p>
+        <div class="row">
+          <a class="btn btn-wa" id="shareWa" href="#" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>
+            Share on WhatsApp</a>
+          <button type="button" class="btn btn-gold" id="shareNative">Share</button>
+          <button type="button" class="btn btn-ghost" id="shareCopy">Copy link</button>
+        </div>
+      </section>
+
+      <!-- Links -->
+      <section class="card" aria-labelledby="h-links">
+        <div class="tag">Our family</div>
+        <h2 id="h-links">Explore More</h2>
+        <p class="sub">Visit our other websites and platforms.</p>
+        <div class="links">
+          <a class="lnk" href="https://chat.whatsapp.com/EjfLJvmZ7WCGpPGe8MxmY4" target="_blank" rel="noopener" style="border-color:#1f8f4e"><b>Faiththinz Community on WhatsApp</b><span>Join the family group for daily devotionals, updates and prayer.</span></a>
+          <a class="lnk" href="https://faiththinzresources.com/" target="_blank" rel="noopener"><b>Faiththinz Resources</b><span>Books, programmes and learning resources. Educate, Empower, Transform.</span></a>
+          <a class="lnk" href="https://pdacfoundation.org" target="_blank" rel="noopener"><b>PDAC Foundation</b><span>Our Community Social Responsibility (CSR): personal development for African children.</span></a>
+          <a class="lnk" href="https://youtube.com/@ogoogbuelitv" target="_blank" rel="noopener"><b>Ogo Ogbueli TV on YouTube</b><span>Morning School, replays and inspirational teachings.</span></a>
+          <a class="lnk" href="https://mixlr.com/faiththinz-intercessory-group" target="_blank" rel="noopener"><b>Faiththinz Intercessory Group</b><span>Live prayer on Mixlr.</span></a>
+          <a class="lnk" href="https://mixlr.com/faiththinz-intercessory-group/showreel" target="_blank" rel="noopener"><b>Replays (Mixlr Showreel)</b><span>All past Morning Prayer and Morning School sessions.</span></a>
+        </div>
+      </section>
+
+      <!-- Give -->
+      <section class="card give" aria-labelledby="h-give">
+        <div class="tag">Give</div>
+        <h2 id="h-give">Offerings, Tithes &amp; Partnership</h2>
+        <p class="sub">Send your Offerings, Tithes and Faiththinz Partnership Seed to Faiththinz Resources.</p>
+        <div class="acct">
+          <div class="acc"><div><div class="nm">Faiththinz Resources</div><div class="no">0108452078</div><div class="bk">Access Bank</div></div><button type="button" class="btn btn-ghost btn-sm" data-copy="0108452078">Copy number</button></div>
+        </div>
+        <div class="row">
+          <a class="btn btn-gold" href="https://flutterwave.com/donate/attxtu67hhkh" target="_blank" rel="noopener">Give online (Flutterwave)</a>
+          <a class="btn btn-blue" href="https://paypal.me/faiththinzdonations?country.x=GB&amp;locale.x=en_GB" target="_blank" rel="noopener">Give with PayPal</a>
+        </div>
+
+        <h3 style="font-size:19px;margin-top:24px">PDAC Foundation (Project Personal Development)</h3>
+        <p class="sub" style="margin-top:4px">Send your Sponsorship or Partnership Seed to:</p>
+        <div class="acct">
+          <div class="acc"><div><div class="nm">Foundation for the Personal Development of African Children</div><div class="no">1647572842</div><div class="bk">Access Bank</div></div><button type="button" class="btn btn-ghost btn-sm" data-copy="1647572842">Copy number</button></div>
+        </div>
+        <p style="font-weight:600;color:var(--navy);margin:0">God bless you.</p>
+
+        <details>
+          <summary>Five statements we decree over you when you give</summary>
+          <div class="decrees">
+            <p>We encourage you to personalise and read these statements <b>aloud</b> over yourself and the work of your hands, believing that God will confirm His Word with signs following in your life.</p>
+            <ol>
+              <li><b>That God will meet all of your needs.</b><q>"And my God will meet all your needs according to the riches of his glory in Christ Jesus."</q><small>Philippians 4:19 (NIV)</small></li>
+              <li><b>That God will rebuke the devourer of your harvest.</b><q>"And I will rebuke the devourer for your sakes, so that he will not destroy the fruit of your ground, nor shall the vine fail to bear fruit for you in the field," says the Lord of hosts.</q><small>Malachi 3:11 (NKJV)</small></li>
+              <li><b>That God will multiply your harvest one hundredfold.</b><q>So Jesus answered and said, "Assuredly, I say to you, there is no one who has left house or brothers or sisters or father or mother or wife or children or lands, for My sake and the gospel's, who shall not receive a hundredfold now in this time—houses and brothers and sisters and mothers and children and lands, with persecutions—and in the age to come, eternal life."</q><small>Mark 10:29–30 (NKJV)</small></li>
+              <li><b>That God will add this contribution to your heavenly account for withdrawal when needed.</b><q>"...I do seek and am eager for the fruit which increases to your credit [the harvest of blessing that is accumulating to your account]."</q><small>Philippians 4:17b (Amplified Bible)</small></li>
+              <li><b>That the Lord God will bless and keep you, cause His face to shine upon you and give you grace, turn His countenance towards you and give you shalom.</b><q>"The Lord bless you and keep you; the Lord make His face shine upon you, and be gracious to you; the Lord lift up His countenance upon you, and give you peace."</q><small>Numbers 6:24–26 (NKJV)</small></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap"><p style="margin:0 0 6px;font-family:Lora,serif;font-style:italic;color:#f3ead3">Spiritual Development and Personal Productivity to transform our world. Thy Kingdom come, Lord!</p>Faiththinz Community · A ministry of <a href="https://faiththinzresources.com/" target="_blank" rel="noopener">Faiththinz Resources</a> · Educate · Empower · Transform</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var KEY = 'ft_member_v1';
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var FOCUS = ['Ushering a New Season','Benefits of Praise','Living in the Spirit','Benefits of Giving','New Creation Realities','Benefits of Fasting',"The Believer's Authority",'Benefits of Speaking in Tongues','Benefits of the Blood of Jesus','Truths About the Kingdom of God','Benefits of Praise (Thanksgiving)','Meditating on the Word'];
+  var BOOKS = [
+    ['Ushering a New Season','1DrrzWFA-ACe57I6QCGLSOJ1FSjI1MQ8W'],
+    ['101 Benefits of Praise','1sqgn3t6_dH1aNkBJGu0oL7aDMOBCIrqo'],
+    ['Living in the Spirit','18iVa-UNS_IRKqN-eSEGgZIgb1ncFS8O3'],
+    ['101 Benefits of Giving','1HzDbhW_MV0P9ZHzS8r5RBpzL50A25eEJ'],
+    ['101 New Creation Realities','1ofcVJQyavn58Io9ZtBowhd9mHwF84zF2'],
+    ['101 Benefits of Fasting','1WiHDhdtJ2MXlOmpK9fEI3mY51Q4SRP7K'],
+    ["101 Believer's Authority in Christ",'1t38ki6rv0XiTHDHz9dfB7R8NfnjFXAOy'],
+    ['101 Benefits of Speaking in Tongues','1GfYI2q69CPchN_CIbwX3GFmE22Qffbk2'],
+    ['101 Benefits of the Blood of Jesus','1dMrmHK2Y7rcLriOd7aTnsGRlCXsoNYBQ'],
+    ['101 Truths About the Kingdom of God','1QP2ELNnLh5lHMTbvJwG6A_9YAi-BFiLv'],
+    ['101 Benefits of Praise','1sqgn3t6_dH1aNkBJGu0oL7aDMOBCIrqo'],
+    ['101 Benefits of Meditating on the Word of God','1-bCOdvG2YJg_UGjmy5yDIJgAUqSKnaPU']
+  ];
+  function $(id){return document.getElementById(id);}
+  function store(k,v){try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||'null'); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; }}
+  var mem = null; // in-memory fallback if storage is blocked
+
+  function lagosNow(){
+    var p = new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',weekday:'short',hour12:false}).formatToParts(new Date());
+    var o={}; p.forEach(function(x){o[x.type]=x.value;});
+    return {y:+o.year,m:+o.month-1,d:+o.day,h:(+o.hour)%24,min:+o.minute,wd:o.weekday};
+  }
+
+  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1800);}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy]'); if(!b) return;
+    var v=b.getAttribute('data-copy');
+    (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast('Copied '+v);},function(){toast(v);});
+  });
+
+  // ---------- gate ----------
+  function showGate(){ $('gate').classList.remove('hidden'); $('app').classList.add('hidden'); }
+  function showApp(m){ mem=m; $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); render(); }
+  $('showSignin').onclick=function(){ $('signupForm').classList.add('hidden'); $('signinForm').classList.remove('hidden'); $('switchTo').classList.add('hidden'); $('switchBack').classList.remove('hidden'); $('em2').focus(); };
+  $('showSignup').onclick=function(){ $('signinForm').classList.add('hidden'); $('signupForm').classList.remove('hidden'); $('switchBack').classList.add('hidden'); $('switchTo').classList.remove('hidden'); $('fn').focus(); };
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+
+  $('signupForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target, err=$('signupErr'); err.textContent='';
+    var name=f['full-name'].value.trim(), email=f.email.value.trim(), wa=f.whatsapp.value.trim();
+    if(!name){err.textContent='Please enter your full name.';f['full-name'].focus();return;}
+    if(!validEmail(email)){err.textContent='Please enter a valid email address.';f.email.focus();return;}
+    if(wa.replace(/\D/g,'').length<7){err.textContent='Please enter your WhatsApp number.';f.whatsapp.focus();return;}
+    var btn=$('signupBtn'); btn.disabled=true; btn.textContent='Joining…';
+    var body=new URLSearchParams(new FormData(f)).toString();
+    var m={name:name,email:email};
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+      .catch(function(){ /* still let them in; sign-up will be retried next visit */ m.pending=body; })
+      .then(function(){ store(KEY,m); showApp(m); });
+  });
+  $('signinForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=$('signinErr'), email=$('em2').value.trim(), fn=$('fn2').value.trim(); err.textContent='';
+    if(!validEmail(email)){err.textContent='Please enter a valid email address.';return;}
+    if(!fn){err.textContent='Please enter your first name.';return;}
+    var m={name:fn,email:email,returning:true}; store(KEY,m); showApp(m);
+  });
+  $('signout').onclick=function(){ store(KEY,null); mem=null; showGate(); window.scrollTo(0,0); };
+
+  // ---------- dashboard ----------
+  var plan = store('ft_plan') || 1;
+  function render(){
+    var n=lagosNow(), mi=n.m, first=(mem&&mem.name||'').split(' ')[0];
+    $('hello').textContent = first ? 'Hello, '+first : '';
+    var hours=n.h;
+    var greet = hours<12?'Good morning':hours<17?'Good afternoon':'Good evening';
+    $('heroTitle').textContent = greet+(first?', '+first:'')+'!';
+    $('heroSub').textContent = MONTHS[mi]+' focus: '+FOCUS[mi]+'. Welcome to your faith home for the month.';
+
+    // live status (workdays Mon-Fri, WAT)
+    var workday = ['Mon','Tue','Wed','Thu','Fri'].indexOf(n.wd)>=0;
+    var prayerOn = workday && n.h===4, schoolOn = workday && n.h===5;
+    $('slotPrayer').classList.toggle('on',prayerOn); $('slotSchool').classList.toggle('on',schoolOn);
+    $('slotPrayerState').textContent = prayerOn?'LIVE NOW':''; $('slotSchoolState').textContent = schoolOn?'LIVE NOW':'';
+    var st=$('status'); st.textContent='';
+    var pill=document.createElement('span'); pill.className='pill'+((prayerOn||schoolOn)?' live':'');
+    var dot=document.createElement('span'); dot.className='dot'; pill.appendChild(dot);
+    var txt=document.createElement('span');
+    if(prayerOn) txt.textContent='Morning Prayer is LIVE now on Mixlr';
+    else if(schoolOn) txt.textContent='Morning School is LIVE now';
+    else txt.textContent=nextSession(n);
+    pill.appendChild(txt); st.appendChild(pill);
+    if(prayerOn||schoolOn){ var a=document.createElement('a'); a.className='btn btn-gold btn-sm'; a.href='https://mixlr.com/faiththinz-intercessory-group'; a.target='_blank'; a.rel='noopener'; a.textContent='Join now'; st.appendChild(a); }
+
+    // book of the month
+    var bk=BOOKS[mi];
+    $('bookTag').textContent=MONTHS[mi]+' book';
+    $('bookTitle').textContent=bk[0];
+    $('bookCover').textContent=bk[0];
+    $('bookTheme').textContent='Theme: '+FOCUS[mi];
+    $('bookLink').href='https://drive.google.com/file/d/'+bk[1]+'/view';
+    var giftKey='ft_gift_'+n.y+'_'+mi, gave=!!store(giftKey);
+    $('bookLink').classList.toggle('hidden',!gave); $('bookUnlocked').classList.toggle('hidden',!gave); $('giftBox').classList.toggle('hidden',gave);
+    $('gaveBtn').onclick=function(){ store(giftKey,1); render(); toast('Thank you! Your manual is unlocked.'); };
+    var ms=$('months'); ms.textContent='';
+    for(var i=0;i<12;i++){
+      var unlocked = i<mi || (i===mi && gave), el=document.createElement(unlocked?'a':'div');
+      el.className='m'+(i===mi?' cur':'')+(unlocked?'':' lock');
+      if(unlocked){ el.href='https://drive.google.com/file/d/'+BOOKS[i][1]+'/view'; el.target='_blank'; el.rel='noopener'; }
+      var b=document.createElement('b'); b.textContent=MONTHS[i]+(unlocked||i===mi?'':' · locked'); el.appendChild(b);
+      var s=document.createElement('span'); s.textContent=unlocked?BOOKS[i][0]:(i===mi?'Give a gift to unlock':'Unlocks 1 '+MONTHS[i]); el.appendChild(s);
+      ms.appendChild(el);
+    }
+
+    // bible
+    var key=MONTHS[mi]+' '+n.d;
+    $('bibleDate').textContent=key;
+    var r=(window.FT_READINGS||{})[key];
+    $('readingTxt').textContent = r ? r[plan===6?1:0] : 'Catch-up day: read anything you missed.';
+    $('plan1').setAttribute('aria-pressed',plan!==6); $('plan6').setAttribute('aria-pressed',plan===6);
+    var dv=(window.FT_DEVO||{})[key];
+    if(dv){ $('devoTitle').textContent=dv[0]; $('devoScripture').textContent='"'+dv[1]+'"'; var c=document.createElement('cite'); c.textContent=dv[2]+' (KJV)'; $('devoScripture').appendChild(c); $('devo').classList.remove('hidden'); }
+    else $('devo').classList.add('hidden');
+
+    // creation prayer
+    var d7=$('days7'); d7.textContent='';
+    for(var k=1;k<=7;k++){ var c7=document.createElement('div'); if(k===n.d) c7.className='today'; else if(k<n.d) c7.className='done';
+      var b7=document.createElement('b'); b7.textContent=k; c7.appendChild(b7); c7.appendChild(document.createTextNode(k===7?'Communion':'Day '+k)); d7.appendChild(c7); }
+    if(n.d<=7){ var cp=document.createElement('span'); cp.className='pill'; cp.textContent='Creation Prayer: Day '+n.d+' of 7'+(n.d===7?' · Communion today':''); st.appendChild(cp); }
+
+    // downloads
+    var dl=$('dlList'); dl.textContent='';
+    for(var j=mi;j>=0;j--){ var row=document.createElement('div'); row.className='dlr';
+      var info=document.createElement('div'); var bb=document.createElement('b'); bb.textContent='Faith Things: '+MONTHS[j]+(j===mi?' (this month)':''); info.appendChild(bb); info.appendChild(document.createElement('br'));
+      var sp=document.createElement('span'); sp.textContent=FOCUS[j]+' · daily devotional + Bible plan'; info.appendChild(sp); row.appendChild(info);
+      var a2=document.createElement('a'); a2.className='btn btn-gold btn-sm'; a2.href='downloads/Faith-Things-'+String(j+1).padStart(2,'0')+'-'+MONTHS[j]+'.pdf'; a2.setAttribute('download',''); a2.textContent='Download free'; row.appendChild(a2);
+      dl.appendChild(row); }
+
+    // devotional download links
+    var dlHref='downloads/Faith-Things-'+String(mi+1).padStart(2,'0')+'-'+MONTHS[mi]+'.pdf';
+    $('heroDl').href=dlHref; $('bibleDl').href=dlHref;
+    $('heroDl').textContent='Download the '+MONTHS[mi]+' devotional (free)';
+
+    // focus list
+    var fl=$('focus'); fl.textContent='';
+    FOCUS.forEach(function(f,i){ var li=document.createElement('li'); if(i===mi) li.className='cur'; var b=document.createElement('b'); b.textContent=MONTHS[i]; li.appendChild(b); li.appendChild(document.createTextNode(f)); fl.appendChild(li); });
+  }
+  function nextSession(n){
+    var wk=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], wd=wk.indexOf(n.wd);
+    var workday = wd>=1 && wd<=5;
+    if(workday && n.h<4) return 'Next: Morning Prayer today at 4:00 am (WAT)';
+    var add=1, d=(wd+1)%7; while(d===0||d===6){d=(d+1)%7;add++;}
+    var day = add===1?'tomorrow':wk[d]==='Mon'?'on Monday':'on '+wk[d];
+    return 'Next: Morning Prayer '+day+' at 4:00 am (WAT)';
+  }
+  var SITE='https://faiththinz-community.netlify.app';
+  var SHARE_MSG='Join me on the Faiththinz Community platform, FREE! Morning Prayer, Morning School, the monthly devotional, Bible in One Year and the 24-hour Prayer Chain, all in one place. Let us have an empowering and impactful year together. Our goal is Spiritual Development and Personal Productivity to transform our world. Thy Kingdom come, Lord! ';
+  $('shareWa').href='https://wa.me/?text='+encodeURIComponent(SHARE_MSG+SITE);
+  $('shareCopy').onclick=function(){ (navigator.clipboard?navigator.clipboard.writeText(SITE):Promise.reject()).then(function(){toast('Link copied');},function(){toast(SITE);}); };
+  $('shareNative').onclick=function(){ if(navigator.share){ navigator.share({title:'Faiththinz Community',text:SHARE_MSG,url:SITE}).catch(function(){}); } else { $('shareCopy').click(); } };
+  $('plan1').onclick=function(){plan=1;store('ft_plan',1);render();};
+  $('plan6').onclick=function(){plan=6;store('ft_plan',6);render();};
+  setInterval(function(){ if(!$('app').classList.contains('hidden')) render(); },60000);
+
+  // start
+  var saved=store(KEY);
+  if(saved && saved.email){
+    if(saved.pending){ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:saved.pending}).then(function(){ delete saved.pending; store(KEY,saved); }).catch(function(){}); }
+    showApp(saved);
+  } else showGate();
+})();
+</script>
+</body>
+</html>
