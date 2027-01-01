@@ -151,6 +151,33 @@ footer a{color:var(--gold)}
 .dlr span{font-size:13px;color:var(--muted)}
 .dlr.lock{background:#f6f7f9;color:#8a93a3}
 .btn-wa{background:#1f8f4e;color:#fff}.btn-wa:hover{background:#18783f}
+.reader{position:fixed;inset:0;z-index:50;background:var(--cream);display:flex;flex-direction:column}
+.reader header{background:var(--navy);color:#fff;padding:10px 0}
+.reader header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reader .tabs{display:inline-flex;background:rgba(255,255,255,.1);border-radius:12px;padding:3px}
+.reader .tabs button{border:0;background:none;color:#dfe5f0;font-weight:600;padding:8px 14px;border-radius:10px;min-height:42px;font-size:15px}
+.reader .tabs button[aria-selected=true]{background:var(--gold);color:#1a1300}
+.reader .close{background:none;border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;min-height:42px;padding:6px 14px;font-weight:600}
+.reader .bar{background:#fff;border-bottom:1px solid var(--line);padding:10px 0;position:sticky;top:0}
+.reader .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.datenav{display:flex;align-items:center;gap:8px}
+.datenav b{font-size:16px;color:var(--navy);min-width:120px;text-align:center}
+.iconbtn{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--navy);display:inline-flex;align-items:center;justify-content:center}
+.iconbtn:disabled{opacity:.35;cursor:default}
+.audio{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio select{width:auto;min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;font-size:14px;background:#fff}
+.reader .body{flex:1;overflow:auto;padding:22px 0 60px}
+.reader article{max-width:720px;margin:0 auto;padding:0 20px;font-family:Lora,Georgia,serif;font-size:19px;line-height:1.7;color:#1f2430}
+.reader article h2{font-size:30px;line-height:1.2;margin:0 0 14px}
+.reader article h3{font-family:Inter,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:26px 0 6px}
+.reader article p{margin:0 0 14px}
+.reader article p.scr{background:#f6f1e4;border-left:3px solid var(--gold);padding:12px 14px;border-radius:6px}
+.reader article p.amen{text-align:center;font-style:italic;color:var(--navy)}
+.reader article strong{color:var(--navy)}
+.reader .ch{font-family:Gloock,serif;font-size:24px;color:var(--navy);margin:28px 0 8px}
+.reader .v sup{font-family:Inter,sans-serif;font-size:11px;color:var(--gold2);font-weight:700;margin-right:3px}
+.reader .meta{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);margin-bottom:10px}
+.speaking{background:#fff3c4;border-radius:4px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 </style>
@@ -229,7 +256,9 @@ footer a{color:var(--gold)}
       <p id="heroSub"></p>
       <div class="status" id="status" aria-live="polite"></div>
       <div class="row" style="margin-top:14px">
-        <a class="btn btn-gold btn-sm" id="heroDl" href="#" download>Download this month's devotional (free)</a>
+        <button type="button" class="btn btn-gold btn-sm" data-open="devo">Read today's devotional</button>
+        <button type="button" class="btn btn-blue btn-sm" data-open="bible">Read today's Bible</button>
+        <a class="btn btn-ghost btn-sm" id="heroDl" href="#" download>Download this month's devotional (free)</a>
         <a class="btn btn-wa btn-sm" href="https://chat.whatsapp.com/EjfLJvmZ7WCGpPGe8MxmY4" target="_blank" rel="noopener">Join our WhatsApp community</a>
         <a class="btn btn-ghost btn-sm" href="#h-share">Share with family &amp; friends</a>
       </div>
@@ -300,12 +329,24 @@ footer a{color:var(--gold)}
           <button type="button" id="plan6" aria-pressed="false">Six-month plan</button>
         </div>
         <div class="reading"><div class="lbl">Today's reading</div><div class="txt" id="readingTxt"></div></div>
+        <div class="row" style="margin-bottom:4px">
+          <button type="button" class="btn btn-blue btn-sm" data-open="bible">Read today's Bible passage</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-open="bible" data-listen="1">
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+            Listen</button>
+        </div>
         <div class="devo" id="devo">
           <div class="tag">Faith Things: today's devotional</div>
           <div class="t" id="devoTitle"></div>
           <blockquote id="devoScripture"></blockquote>
-          <p class="note">Read today's full devotional in the <a href="https://chat.whatsapp.com/EjfLJvmZ7WCGpPGe8MxmY4" target="_blank" rel="noopener">Faiththinz Community WhatsApp group</a>, or in this month's free download, then type <b>Amen</b>.</p>
-          <a class="btn btn-gold btn-sm" id="bibleDl" href="#" download>Download the devotional free (PDF)</a>
+          <p class="note">Read or listen to today's devotional right here, or in the <a href="https://chat.whatsapp.com/EjfLJvmZ7WCGpPGe8MxmY4" target="_blank" rel="noopener">Faiththinz Community WhatsApp group</a>, or in this month's free download, then type <b>Amen</b>.</p>
+          <div class="row">
+            <button type="button" class="btn btn-gold btn-sm" data-open="devo">Read today's devotional</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-open="devo" data-listen="1">
+              <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+              Listen</button>
+            <a class="btn btn-ghost btn-sm" id="bibleDl" href="#" download>Download PDF</a>
+          </div>
         </div>
       </section>
 
@@ -436,6 +477,34 @@ footer a{color:var(--gold)}
   <footer>
     <div class="wrap"><p style="margin:0 0 6px;font-family:Lora,serif;font-style:italic;color:#f3ead3">Spiritual Development and Personal Productivity to transform our world. Thy Kingdom come, Lord!</p>Faiththinz Community · A ministry of <a href="https://faiththinzresources.com/" target="_blank" rel="noopener">Faiththinz Resources</a> · Educate · Empower · Transform</div>
   </footer>
+</div>
+
+<div class="reader hidden" id="reader" role="dialog" aria-modal="true" aria-label="Read and listen">
+  <header><div class="wrap">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabDevo" aria-selected="true">Devotional</button>
+      <button type="button" role="tab" id="tabBible" aria-selected="false">Bible</button>
+    </div>
+    <button type="button" class="close" id="readerClose">Close</button>
+  </div></header>
+  <div class="bar"><div class="wrap">
+    <div class="datenav">
+      <button type="button" class="iconbtn" id="dPrev" aria-label="Previous day"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <b id="dLabel"></b>
+      <button type="button" class="iconbtn" id="dNext" aria-label="Next day"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <div class="seg hidden" id="rPlan" role="group" aria-label="Choose a Bible plan" style="margin:0">
+      <button type="button" id="rPlan1" aria-pressed="true">One-year</button>
+      <button type="button" id="rPlan6" aria-pressed="false">Six-month</button>
+    </div>
+    <div class="audio" id="audioBox">
+      <button type="button" class="btn btn-gold btn-sm" id="aPlay"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span id="aPlayLbl">Listen</span></button>
+      <button type="button" class="btn btn-ghost btn-sm" id="aStop">Stop</button>
+      <label for="aRate" class="hidden">Speed</label>
+      <select id="aRate" aria-label="Reading speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select>
+    </div>
+  </div></div>
+  <div class="body" id="readerBody"><article id="readerArt" aria-live="polite"></article></div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -598,6 +667,89 @@ footer a{color:var(--gold)}
   $('shareWa').href='https://wa.me/?text='+encodeURIComponent(SHARE_MSG+SITE);
   $('shareCopy').onclick=function(){ (navigator.clipboard?navigator.clipboard.writeText(SITE):Promise.reject()).then(function(){toast('Link copied');},function(){toast(SITE);}); };
   $('shareNative').onclick=function(){ if(navigator.share){ navigator.share({title:'Faiththinz Community',text:SHARE_MSG,url:SITE}).catch(function(){}); } else { $('shareCopy').click(); } };
+
+  // ---------- reader: devotional + KJV Bible + listen ----------
+  var BOOKSLUG={'Psalm':'psalms'}; var ONECH={'Obadiah':1,'Philemon':1,'2 John':1,'3 John':1,'Jude':1};
+  ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'].forEach(function(b){BOOKSLUG[b]=b.toLowerCase().replace(/[^a-z0-9]+/g,'-');});
+  var cache={};
+  function getJSON(url){ if(!cache[url]) cache[url]=fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); return cache[url]; }
+  function parseReading(str){
+    return str.split(';').map(function(x){return x.trim();}).filter(Boolean).map(function(seg){
+      var m=seg.match(/^((?:[123] )?[A-Za-z ]+?)(?: (\d+)(?:–(\d+))?)?$/); if(!m||!BOOKSLUG[m[1]]) return null;
+      var a=m[2]?+m[2]:1, b=m[3]?+m[3]:a; return {book:m[1]==='Psalm'?'Psalms':m[1], slug:BOOKSLUG[m[1]], from:a, to:b, one:!!ONECH[m[1]]};
+    }).filter(Boolean);
+  }
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var R={tab:'devo', date:null, plan:plan};
+  function todayDate(){ var n=lagosNow(); return new Date(Date.UTC(n.y,n.m,n.d)); }
+  function keyOf(d){ return MONTHS[d.getUTCMonth()]+' '+d.getUTCDate(); }
+  function openReader(tab,listen){ R.tab=tab; R.date=todayDate(); R.plan=plan; $('reader').classList.remove('hidden'); document.body.style.overflow='hidden'; drawReader().then(function(){ if(listen) speak(); }); $('readerClose').focus(); }
+  function closeReader(){ stopSpeak(); $('reader').classList.add('hidden'); document.body.style.overflow=''; }
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-open]'); if(!b) return; openReader(b.getAttribute('data-open'), b.hasAttribute('data-listen')); });
+  $('readerClose').onclick=closeReader;
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !$('reader').classList.contains('hidden')) closeReader(); });
+  $('tabDevo').onclick=function(){ stopSpeak(); R.tab='devo'; drawReader(); };
+  $('tabBible').onclick=function(){ stopSpeak(); R.tab='bible'; drawReader(); };
+  $('dPrev').onclick=function(){ stopSpeak(); R.date=new Date(R.date.getTime()-864e5); drawReader(); };
+  $('dNext').onclick=function(){ stopSpeak(); R.date=new Date(R.date.getTime()+864e5); drawReader(); };
+  $('rPlan1').onclick=function(){ stopSpeak(); R.plan=1; drawReader(); };
+  $('rPlan6').onclick=function(){ stopSpeak(); R.plan=6; drawReader(); };
+  var speakText='';
+  function drawReader(){
+    var d=R.date, t=todayDate(), k=keyOf(d), art=$('readerArt');
+    $('tabDevo').setAttribute('aria-selected',R.tab==='devo'); $('tabBible').setAttribute('aria-selected',R.tab==='bible');
+    $('dLabel').textContent=k + (d.getTime()===t.getTime()?' (today)':'');
+    $('dPrev').disabled = d.getUTCMonth()===0 && d.getUTCDate()===1;
+    $('dNext').disabled = d.getTime()>=t.getTime();
+    $('rPlan').classList.toggle('hidden',R.tab!=='bible');
+    $('rPlan1').setAttribute('aria-pressed',R.plan!==6); $('rPlan6').setAttribute('aria-pressed',R.plan===6);
+    art.innerHTML='<p class="meta">Loading…</p>'; $('readerBody').scrollTop=0;
+    if(R.tab==='devo'){
+      return getJSON('devo/'+String(d.getUTCMonth()+1).padStart(2,'0')+'.json').then(function(m){
+        var x=m[k]; if(!x){ art.innerHTML='<p class="meta">No devotional for this day.</p>'; speakText=''; return; }
+        art.innerHTML='<p class="meta">Faith Things · '+esc(k)+' · '+esc(FOCUS[d.getUTCMonth()])+'</p><h2>'+esc(x.title)+'</h2>'+x.html;
+        speakText=k+'. '+x.title+'. '+x.text;
+      }).catch(function(){ art.innerHTML='<p class="meta">Could not load the devotional. Check your connection and try again.</p>'; speakText=''; });
+    }
+    var rd=(window.FT_READINGS||{})[k];
+    if(!rd){ art.innerHTML='<h2>Catch-up day</h2><p>Use today to read anything you missed.</p>'; speakText=''; return Promise.resolve(); }
+    var refs=parseReading(rd[R.plan===6?1:0]);
+    return Promise.all(refs.map(function(r){ return getJSON('kjv/'+r.slug+'.json'); })).then(function(books){
+      var h='<p class="meta">Bible reading · '+esc(k)+' · '+(R.plan===6?'Six-month plan':'One-year plan')+' · King James Version</p><h2>'+esc(rd[R.plan===6?1:0])+'</h2>', sp=k+'. Today\'s Bible reading. ';
+      refs.forEach(function(r,i){ var bk=books[i];
+        for(var c=r.from;c<=r.to;c++){ var vs=bk[c-1]; if(!vs) continue;
+          var title=r.one?r.book:(r.book+' '+c);
+          h+='<div class="ch">'+esc(title)+'</div><p>';
+          sp+=(r.one?r.book:r.book+' chapter '+c)+'. ';
+          vs.forEach(function(v,j){ h+='<span class="v"><sup>'+(j+1)+'</sup>'+esc(v).replace(/\[([^\]]+)\]/g,'<i>$1</i>')+'</span> '; sp+=v.replace(/[\[\]]/g,'')+' '; });
+          h+='</p>';
+        } });
+      art.innerHTML=h; speakText=sp;
+    }).catch(function(){ art.innerHTML='<p class="meta">Could not load the Bible passage. Check your connection and try again.</p>'; speakText=''; });
+  }
+  // listen (browser text-to-speech)
+  var synth=window.speechSynthesis, speaking=false, paused=false, queue=[];
+  if(!synth){ $('audioBox').innerHTML='<span class="meta" style="margin:0">Listening is not supported in this browser.</span>'; }
+  function pickVoice(){ var vs=synth.getVoices(); var pref=['en-NG','en-GB','en-US','en'];
+    for(var i=0;i<pref.length;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].lang && vs[j].lang.replace('_','-').indexOf(pref[i])===0) return vs[j]; } } return null; }
+  function chunks(t){ var parts=t.replace(/\s+/g,' ').match(/[^.!?;:]+[.!?;:]*\s*/g)||[t], out=[], cur='';
+    parts.forEach(function(p){ if((cur+p).length>220){ if(cur) out.push(cur); cur=p; } else cur+=p; }); if(cur) out.push(cur); return out; }
+  function setPlayLbl(){ if(!synth) return; $('aPlayLbl').textContent = speaking ? (paused?'Resume':'Pause') : 'Listen'; }
+  function speak(){
+    if(!synth||!speakText){ if(!speakText) toast('Nothing to read yet'); return; }
+    synth.cancel(); queue=chunks(speakText); speaking=true; paused=false; setPlayLbl();
+    var v=pickVoice(), rate=+$('aRate').value;
+    (function next(){ if(!speaking) return; var c=queue.shift(); if(!c){ speaking=false; setPlayLbl(); return; }
+      var u=new SpeechSynthesisUtterance(c); if(v) u.voice=v; u.lang=v?v.lang:'en-GB'; u.rate=rate; u.onend=next; u.onerror=function(){ speaking=false; setPlayLbl(); };
+      synth.speak(u); })();
+  }
+  function stopSpeak(){ if(!synth) return; speaking=false; paused=false; queue=[]; synth.cancel(); setPlayLbl(); }
+  if(synth){
+    if(synth.onvoiceschanged!==undefined) synth.onvoiceschanged=function(){};
+    $('aPlay').onclick=function(){ if(!speaking) speak(); else if(paused){ synth.resume(); paused=false; setPlayLbl(); } else { synth.pause(); paused=true; setPlayLbl(); } };
+    $('aStop').onclick=stopSpeak;
+    $('aRate').onchange=function(){ if(speaking){ stopSpeak(); speak(); } };
+  }
   $('plan1').onclick=function(){plan=1;store('ft_plan',1);render();};
   $('plan6').onclick=function(){plan=6;store('ft_plan',6);render();};
   setInterval(function(){ if(!$('app').classList.contains('hidden')) render(); },60000);

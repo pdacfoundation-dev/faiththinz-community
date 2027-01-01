@@ -8,6 +8,8 @@ Live site: https://faiththinz-community.netlify.app
 A plain static site, no build step. Netlify publishes this folder as it is.
 
 - `index.html`: the whole dashboard (sign-up, layout, styles and script)
+- `devo/`: each month's full Faith Things devotional (read and listen in the app)
+- `kjv/`: the King James Bible, one file per book (public domain), for the in-app Bible reader
 - `data.js`: the daily Bible readings (one-year and six-month plans) and each day's devotional title and scripture
 - `downloads/`: the free monthly *Faith Things* PDFs and the full-year Bible Reading Plans PDF
 - `logo.png`, `icon-512.png`, `apple-touch-icon.png`: logo and site icons
