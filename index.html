@@ -501,9 +501,11 @@ footer a{color:var(--gold)}
       <button type="button" class="btn btn-gold btn-sm" id="aPlay"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span id="aPlayLbl">Listen</span></button>
       <button type="button" class="btn btn-ghost btn-sm" id="aStop">Stop</button>
       <label for="aRate" class="hidden">Speed</label>
+      <span class="tag hidden" id="aVoice" style="margin:0;color:var(--gold2)">Read by Coach Ogo</span>
       <select id="aRate" aria-label="Reading speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select>
     </div>
   </div></div>
+  <audio id="devoAudio" preload="none"></audio>
   <div class="body" id="readerBody"><article id="readerArt" aria-live="polite"></article></div>
 </div>
 
@@ -694,7 +696,11 @@ footer a{color:var(--gold)}
   $('dNext').onclick=function(){ stopSpeak(); R.date=new Date(R.date.getTime()+864e5); drawReader(); };
   $('rPlan1').onclick=function(){ stopSpeak(); R.plan=1; drawReader(); };
   $('rPlan6').onclick=function(){ stopSpeak(); R.plan=6; drawReader(); };
-  var speakText='';
+  var speakText='', AUDIO={}, audioKey=null, au=$('devoAudio');
+  getJSON('audio/index.json').then(function(m){ AUDIO=m||{}; }).catch(function(){});
+  function recFor(d){ var k=String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); return (R.tab==='devo' && AUDIO[k]) ? 'audio/'+AUDIO[k] : null; }
+  au.onended=function(){ audioKey=null; setPlayLbl(); };
+  au.onpause=function(){ setPlayLbl(); }; au.onplay=function(){ setPlayLbl(); };
   function drawReader(){
     var d=R.date, t=todayDate(), k=keyOf(d), art=$('readerArt');
     $('tabDevo').setAttribute('aria-selected',R.tab==='devo'); $('tabBible').setAttribute('aria-selected',R.tab==='bible');
@@ -708,7 +714,7 @@ footer a{color:var(--gold)}
       return getJSON('devo/'+String(d.getUTCMonth()+1).padStart(2,'0')+'.json').then(function(m){
         var x=m[k]; if(!x){ art.innerHTML='<p class="meta">No devotional for this day.</p>'; speakText=''; return; }
         art.innerHTML='<p class="meta">Faith Things · '+esc(k)+' · '+esc(FOCUS[d.getUTCMonth()])+'</p><h2>'+esc(x.title)+'</h2>'+x.html;
-        speakText=k+'. '+x.title+'. '+x.text;
+        speakText=k+'. '+x.title+'. '+x.text; setPlayLbl();
       }).catch(function(){ art.innerHTML='<p class="meta">Could not load the devotional. Check your connection and try again.</p>'; speakText=''; });
     }
     var rd=(window.FT_READINGS||{})[k];
@@ -729,26 +735,33 @@ footer a{color:var(--gold)}
   }
   // listen (browser text-to-speech)
   var synth=window.speechSynthesis, speaking=false, paused=false, queue=[];
-  if(!synth){ $('audioBox').innerHTML='<span class="meta" style="margin:0">Listening is not supported in this browser.</span>'; }
+
   function pickVoice(){ var vs=synth.getVoices(); var pref=['en-NG','en-GB','en-US','en'];
     for(var i=0;i<pref.length;i++){ for(var j=0;j<vs.length;j++){ if(vs[j].lang && vs[j].lang.replace('_','-').indexOf(pref[i])===0) return vs[j]; } } return null; }
   function chunks(t){ var parts=t.replace(/\s+/g,' ').match(/[^.!?;:]+[.!?;:]*\s*/g)||[t], out=[], cur='';
     parts.forEach(function(p){ if((cur+p).length>220){ if(cur) out.push(cur); cur=p; } else cur+=p; }); if(cur) out.push(cur); return out; }
-  function setPlayLbl(){ if(!synth) return; $('aPlayLbl').textContent = speaking ? (paused?'Resume':'Pause') : 'Listen'; }
+  function setPlayLbl(){ var rec=recFor(R.date||todayDate()); $('aVoice').classList.toggle('hidden',!rec);
+    if(rec){ $('aPlayLbl').textContent = (audioKey && !au.paused) ? 'Pause' : (audioKey ? 'Resume' : 'Listen'); return; }
+    if(!synth) return; $('aPlayLbl').textContent = speaking ? (paused?'Resume':'Pause') : 'Listen'; }
   function speak(){
-    if(!synth||!speakText){ if(!speakText) toast('Nothing to read yet'); return; }
+    var rec=recFor(R.date);
+    if(rec){ if(synth) synth.cancel(); speaking=false; au.src=rec; au.playbackRate=+$('aRate').value; audioKey=rec; au.play().catch(function(){ toast('Tap Listen again to play'); }); setPlayLbl(); return; }
+    if(!speakText){ toast('Nothing to read yet'); return; }
+    if(!synth){ toast('Listening is not supported in this browser'); return; }
     synth.cancel(); queue=chunks(speakText); speaking=true; paused=false; setPlayLbl();
     var v=pickVoice(), rate=+$('aRate').value;
     (function next(){ if(!speaking) return; var c=queue.shift(); if(!c){ speaking=false; setPlayLbl(); return; }
       var u=new SpeechSynthesisUtterance(c); if(v) u.voice=v; u.lang=v?v.lang:'en-GB'; u.rate=rate; u.onend=next; u.onerror=function(){ speaking=false; setPlayLbl(); };
       synth.speak(u); })();
   }
-  function stopSpeak(){ if(!synth) return; speaking=false; paused=false; queue=[]; synth.cancel(); setPlayLbl(); }
-  if(synth){
-    if(synth.onvoiceschanged!==undefined) synth.onvoiceschanged=function(){};
-    $('aPlay').onclick=function(){ if(!speaking) speak(); else if(paused){ synth.resume(); paused=false; setPlayLbl(); } else { synth.pause(); paused=true; setPlayLbl(); } };
+  function stopSpeak(){ try{ au.pause(); au.currentTime=0; }catch(e){} audioKey=null; if(!synth){ setPlayLbl(); return; } speaking=false; paused=false; queue=[]; synth.cancel(); setPlayLbl(); }
+  {
+    if(synth && synth.onvoiceschanged!==undefined) synth.onvoiceschanged=function(){};
+    $('aPlay').onclick=function(){
+      if(recFor(R.date)){ if(!audioKey) speak(); else if(au.paused) au.play(); else au.pause(); return; }
+      if(!synth||!speaking) speak(); else if(paused){ synth.resume(); paused=false; setPlayLbl(); } else { synth.pause(); paused=true; setPlayLbl(); } };
     $('aStop').onclick=stopSpeak;
-    $('aRate').onchange=function(){ if(speaking){ stopSpeak(); speak(); } };
+    $('aRate').onchange=function(){ if(audioKey){ au.playbackRate=+$('aRate').value; return; } if(speaking){ stopSpeak(); speak(); } };
   }
   $('plan1').onclick=function(){plan=1;store('ft_plan',1);render();};
   $('plan6').onclick=function(){plan=6;store('ft_plan',6);render();};
