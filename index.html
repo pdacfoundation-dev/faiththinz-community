@@ -44,6 +44,12 @@ svg.i{width:20px;height:20px;flex:none}
 .gate-card .logo{display:block;width:190px;margin:0 auto 10px}
 .gate-card h1{font-size:30px;text-align:center;line-height:1.15}
 .gate-card .lead{text-align:center;color:var(--muted);margin:8px 0 18px;font-size:15px}
+.mcount{display:flex;align-items:center;justify-content:center;gap:10px;margin:-6px auto 18px;padding:10px 14px;border-radius:14px;background:var(--sky);color:var(--navy);font-size:15px;text-align:left;line-height:1.3}
+.mcount b{font-family:Gloock,Georgia,serif;font-weight:400;font-size:30px;color:var(--blue);line-height:1}
+.mcount svg,.hcount svg{flex:none}
+.hcount{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px;border-radius:999px;background:rgba(240,180,41,.14);border:1px solid rgba(240,180,41,.45);color:#fff;font-size:14.5px}
+.hcount b{color:var(--gold);font-size:17px}
+.mcount[hidden],.hcount[hidden]{display:none}
 .perks{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;font-size:14px}
 .perks li{display:flex;gap:8px;align-items:flex-start}
 .perks li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:7px}
@@ -195,6 +201,7 @@ footer a{color:var(--gold)}
     <img class="logo" src="logo.png" alt="Faiththinz Resources: Educate, Empower">
     <h1>Faiththinz Community</h1>
     <p class="lead">Join free and get everything in one place for an empowering and impactful year.</p>
+    <div class="mcount" id="gateCount" hidden aria-live="polite"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><b class="mnum">0</b> members have already joined.<br>You are welcome too!</span></div>
     <ul class="perks">
       <li>Morning Prayer and Morning School, live on Mixlr and YouTube</li>
       <li>This month's 101 series book, unlocked for you</li>
@@ -254,6 +261,7 @@ footer a{color:var(--gold)}
       <div class="kick">FAITHTHINZ COMMUNITY</div>
       <h1 id="heroTitle">Welcome</h1>
       <p id="heroSub"></p>
+      <div class="hcount" id="heroCount" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><b class="mnum">0</b> members in the Faiththinz Community and growing. Invite someone today!</span></div>
       <div class="status" id="status" aria-live="polite"></div>
       <div class="row" style="margin-top:14px">
         <button type="button" class="btn btn-gold btn-sm" data-open="devo">Read today's devotional</button>
@@ -555,6 +563,26 @@ footer a{color:var(--gold)}
   $('showSignup').onclick=function(){ $('signinForm').classList.add('hidden'); $('signupForm').classList.remove('hidden'); $('switchBack').classList.add('hidden'); $('switchTo').classList.remove('hidden'); $('fn').focus(); };
   function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
 
+
+  // ---------- live member counter ----------
+  var memberCount=null;
+  function showCount(n){
+    memberCount=n;
+    var els=document.querySelectorAll('.mnum');
+    for(var i=0;i<els.length;i++){ (function(el){
+      var from=parseInt(el.getAttribute('data-n')||'0',10), t0=null;
+      el.setAttribute('data-n',n);
+      function step(ts){ if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/900); el.textContent=Math.round(from+(n-from)*(1-Math.pow(1-k,3))).toLocaleString(); if(k<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    })(els[i]); }
+    $('gateCount').hidden=false; $('heroCount').hidden=false;
+  }
+  function loadCount(){
+    fetch('/api/members',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){ if(d && d.count>0 && (memberCount===null || d.count>=memberCount)) showCount(d.count); }).catch(function(){});
+  }
+  loadCount(); setInterval(loadCount,60000);
+
   $('signupForm').addEventListener('submit',function(e){
     e.preventDefault();
     var f=e.target, err=$('signupErr'); err.textContent='';
@@ -567,7 +595,7 @@ footer a{color:var(--gold)}
     var m={name:name,email:email};
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
       .catch(function(){ /* still let them in; sign-up will be retried next visit */ m.pending=body; })
-      .then(function(){ store(KEY,m); showApp(m); });
+      .then(function(){ store(KEY,m); if(memberCount!==null) showCount(memberCount+1); showApp(m); setTimeout(loadCount,8000); });
   });
   $('signinForm').addEventListener('submit',function(e){
     e.preventDefault();
